@@ -14,6 +14,7 @@ Configuration:
 2. Enable/Disable interrupt support
 3. Set request intervals 
 4. Statistics counters
+5. Perform single time requests for reading data. 
 
 ### Register space for configuration interface
 
@@ -41,7 +42,9 @@ Name | Bits | Access | Default | Description
 -----|------|--------|---------|-----------
 RESET_LOGIC | [0] | R/W | 0 | Reset internal component logic, include memory of device registers bank
 ENABLE | [1] | R/W | 0 | Enable/Disable requests to device, statistics counters
-ALLOW_IRQ | [2] | R/W | 0 | Allow interrupts from device 
+ALLOW_IRQ | [2] | R/W | 0 | Allow interrupts from device
+PERFORM_REQUEST | [3] | 0 | Perform read data from ADXL345 for single time
+REQUEST_PERFORMED | [6] | 0 | Perform request for single read data from device completely ended. This bit must be readed, and writing 0 to this bit clear it
 ON_WORK | [7] | R | 0 | Component in work process
 I2C_ADDRESS | [14..8] | R/W | DEFAULT_DEVICE_ADDRESS | Address of I2C without bit for operation(W/R bit)
 LINK_ON | 15 | R | 0 | Link with device (readed register with address 0 have value 0xE5)
