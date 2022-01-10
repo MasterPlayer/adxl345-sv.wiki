@@ -1,1 +1,1 @@
-Welcome to the adxl345-sv wiki!
+* [Main](https://github.com/MasterPlayer/adxl345-sv/wiki/Main)
