@@ -17,5 +17,5 @@ Main task for this component - reduce processing time of processor for processin
 # Register Space
 
 Component consists of two independent register space
-1. Configuration register space - for control work of component 
+1. [Configuration register space](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space) - for control work of component 
 2. Device register space - data readed from device and holded inside component for realize fast access to device data
