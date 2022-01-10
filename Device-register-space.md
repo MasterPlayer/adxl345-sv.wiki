@@ -1,0 +1,1 @@
+device register space fully copied from original adxl345 device registers
