@@ -10,7 +10,7 @@ registers with offsets 0x40-0xFF intended for store data from device, which read
 
 OFFSET | REGISTER NAME | ACCESS | DESCRIPTION 
 -------|---------------|--------|------------
-0x00 | CTL_REG | R/W | Component control register for enable/disable many functions
+0x00 | [CTL_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Description-CTL_REG-(offset-0x00)) | R/W | Component control register for enable/disable many functions
 0x04 | REQUEST_INTERVAL_REG | R/W | Request interval of data from device value in clock period value
 0x08 | DATA_WIDTH _REG| R | Number of bytes in data bus
 0x0C | READ_VALID COUNT_REG | R | Number of readed words from device per second
