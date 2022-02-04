@@ -14,7 +14,7 @@ OFFSET | REGISTER NAME | ACCESS | DESCRIPTION
 0x00 | [CTL_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#1-ctl_reg-offset-0x00) | R/W | Component control register for enable/disable many functions
 0x04 | [REQUEST_INTERVAL_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#2-request_interval_reg-offset-0x04) | R/W | Request interval of data from device value in clock period value
 0x08 | [DATA_WIDTH_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#3-data_width_reg-offset-0x08) | R | Number of bytes in data bus
-0x0C | READ_VALID COUNT_REG | R | Number of readed words from device per second
+0x0C | [READ_VALID_COUNT_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#4-read_valid_count_reg-offset-0x0C) | R | Number of readed words from device per second
 0x10 | WRITE_VALID_COUNT_REG | R | Number of writed words to device ADXL345 per second
 0x14 | WRITE_TRANSACTIONS_REG | R | Number of packets sended to device 
 0x18 | READ_TRANSACTIONS_REG | R | Number of packets received from device 
