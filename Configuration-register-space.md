@@ -108,7 +108,7 @@ VERSION_MAJOR | [31:24] | 0xFF000000 | RO | Major version of component. Writing 
 
 This register limits internal clock period counter for perform requests to device ADXL345 with fixed intervals. User can set new request interval of data for any value. 
 
-## Equation
+### Equation
 
 Convertation to seconds must be follow for next equation : 
 
@@ -117,3 +117,4 @@ _RequestIntervalSec = REQUEST_INTERVAL_REG/CLK_PERIOD_REG_
 
 ## DATA_WIDTH_REG
 
+This register hold information about data width in bits. Needs for calculate data speed, data count and etc. For statistics.
