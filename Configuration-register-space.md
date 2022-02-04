@@ -201,4 +201,18 @@ where BW_RATE is ADXL345 register, CLK_PERIOD - configuration register (offset 0
 
 ***
 
-## 11. Calibration count limit 
+## 11. CALIBRATION_COUNT_LIMIT_REG (offset 0x28)
+
+This register sets number of steps for perform calibration. This value must be power of two. 
+If this value of register is very big, calibration of ADXL345 take long of time, but more accuracy. 
+
+*** 
+
+## 12. CALIBRATION_TIME (offset 0x2C)
+
+This register show time in clock periods how long time calibration performed
+
+For convert clock periods to seconds use next equation 
+
+CALIB_TIME_IN_SECONDS = CALIBRATION_TIME/CLK_PERIOD;
+
