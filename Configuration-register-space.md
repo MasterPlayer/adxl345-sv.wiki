@@ -32,56 +32,57 @@ OFFSET | REGISTER NAME | ACCESS | DESCRIPTION
 ***
 
 
-OFFSET | REGISTER NAME | ACCESS | DESCRIPTION 
--------|---------------|--------|------------
-0x40 | data_register_0 | R | data store register[0]
-0x44 | data_register_1 | R | data store register[1]
-0x48 | data_register_2 | R | data store register[2]
-0x4C | data_register_3 | R | data store register[3]
-0x50 | data_register_4 | R | data store register[4]
-0x54 | data_register_5 | R | data store register[5]
-0x58 | data_register_6 | R | data store register[6]
-0x5C | data_register_7 | R | data store register[7]
-0x60 | data_register_8 | R | data store register[8]
-0x64 | data_register_9 | R | data store register[9]
-0x68 | data_register_10 | R | data store register[10]
-0x6C | data_register_11 | R | data store register[11]
-0x70 | data_register_12 | R | data store register[12]
-0x74 | data_register_13 | R | data store register[13]
-0x78 | data_register_14 | R | data store register[14]
-0x7C | data_register_15 | R | data store register[15]
-0x80 | data_register_16 | R | data store register[16]
-0x84 | data_register_17 | R | data store register[17]
-0x88 | data_register_18 | R | data store register[18]
-0x8C | data_register_19 | R | data store register[19]
-0x90 | data_register_20 | R | data store register[20]
-0x94 | data_register_21 | R | data store register[21]
-0x98 | data_register_22 | R | data store register[22]
-0x9C | data_register_23 | R | data store register[23]
-0xA0 | data_register_24 | R | data store register[24]
-0xA4 | data_register_25 | R | data store register[25]
-0xA8 | data_register_26 | R | data store register[26]
-0xAC | data_register_27 | R | data store register[27]
-0xB0 | data_register_28 | R | data store register[28]
-0xB4 | data_register_29 | R | data store register[29]
-0xB8 | data_register_30 | R | data store register[30]
-0xBC | data_register_31 | R | data store register[31]
-0xC0 | data_register_32 | R | data store register[32]
-0xC4 | data_register_33 | R | data store register[33]
-0xC8 | data_register_34 | R | data store register[34]
-0xCC | data_register_35 | R | data store register[35]
-0xD0 | data_register_36 | R | data store register[36]
-0xD4 | data_register_37 | R | data store register[37]
-0xD8 | data_register_38 | R | data store register[38]
-0xDC | data_register_39 | R | data store register[39]
-0xE0 | data_register_40 | R | data store register[40]
-0xE4 | data_register_41 | R | data store register[41]
-0xE8 | data_register_42 | R | data store register[42]
-0xEC | data_register_43 | R | data store register[43]
-0xF0 | data_register_44 | R | data store register[44]
-0xF4 | data_register_45 | R | data store register[45]
-0xF8 | data_register_46 | R | data store register[46]
-0xFC | data_register_47 | R | data store register[47]
+
+OFFSET | REGISTER NAME | ACCESS | BITS[31:24] | BITS[23:16] | BITS[15: 8] | BITS[ 7: 0]  
+-------|---------------|--------|-------------|-------------|-------------|------------
+0x40 |  data_register_0 | R | DATAY1_0 | DATAY0_0 | DATAX1_0 | DATAX0_0 
+0x44 |  data_register_1 | R | DATAX1_1 | DATAX0_1 | DATAZ1_0 | DATAZ0_0 
+0x48 |  data_register_2 | R | DATAZ1_1 | DATAZ0_1 | DATAY1_1 | DATAY0_1 
+0x4C |  data_register_3 | R | DATAY1_2 | DATAY0_2 | DATAX1_2 | DATAX0_2 
+0x50 |  data_register_4 | R | DATAX1_3 | DATAX0_3 | DATAZ1_2 | DATAZ0_2 
+0x54 |  data_register_5 | R | DATAZ1_3 | DATAZ0_3 | DATAY1_3 | DATAY0_3 
+0x58 |  data_register_6 | R | DATAY1_4 | DATAY0_4 | DATAX1_4 | DATAX0_4 
+0x5C |  data_register_7 | R | DATAX1_5 | DATAX0_5 | DATAZ1_4 | DATAZ0_4 
+0x60 |  data_register_8 | R | DATAZ1_5 | DATAZ0_5 | DATAY1_5 | DATAY0_5 
+0x64 |  data_register_9 | R | DATAY1_6 | DATAY0_6 | DATAX1_6 | DATAX0_6 
+0x68 | data_register_10 | R | DATAX1_7 | DATAX0_7 | DATAZ1_6 | DATAZ0_6 
+0x6C | data_register_11 | R | DATAZ1_7 | DATAZ0_7 | DATAY1_7 | DATAY0_7 
+0x70 | data_register_12 | R | DATAY1_8 | DATAY0_8 | DATAX1_8 | DATAX0_8 
+0x74 | data_register_13 | R | DATAX1_9 | DATAX0_9 | DATAZ1_8 | DATAZ0_8 
+0x78 | data_register_14 | R | DATAZ1_9 | DATAZ0_9 | DATAY1_9 | DATAY0_9 
+0x7C | data_register_15 | R | DATAY1_10 | DATAY0_10 | DATAX1_10 | DATAX0_10 
+0x80 | data_register_16 | R | DATAX1_11 | DATAX0_11 | DATAZ1_10 | DATAZ0_10 
+0x84 | data_register_17 | R | DATAZ1_11 | DATAZ0_11 | DATAY1_11 | DATAY0_11 
+0x88 | data_register_18 | R | DATAY1_12 | DATAY0_12 | DATAX1_12 | DATAX0_12 
+0x8C | data_register_19 | R | DATAX1_13 | DATAX0_13 | DATAZ1_12 | DATAZ0_12 
+0x90 | data_register_20 | R | DATAZ1_13 | DATAZ0_13 | DATAY1_13 | DATAY0_13 
+0x94 | data_register_21 | R | DATAY1_14 | DATAY0_14 | DATAX1_14 | DATAX0_14 
+0x98 | data_register_22 | R | DATAX1_15 | DATAX0_15 | DATAZ1_14 | DATAZ0_14 
+0x9C | data_register_23 | R | DATAZ1_15 | DATAZ0_15 | DATAY1_15 | DATAY0_15 
+0xA0 | data_register_24 | R | DATAY1_16 | DATAY0_16 | DATAX1_16 | DATAX0_16 
+0xA4 | data_register_25 | R | DATAX1_17 | DATAX0_17 | DATAZ1_16 | DATAZ0_16 
+0xA8 | data_register_26 | R | DATAZ1_17 | DATAZ0_17 | DATAY1_17 | DATAY0_17 
+0xAC | data_register_27 | R | DATAY1_18 | DATAY0_18 | DATAX1_18 | DATAX0_18 
+0xB0 | data_register_28 | R | DATAX1_19 | DATAX0_19 | DATAZ1_18 | DATAZ0_18 
+0xB4 | data_register_29 | R | DATAZ1_19 | DATAZ0_19 | DATAY1_19 | DATAY0_19 
+0xB8 | data_register_30 | R | DATAY1_20 | DATAY0_20 | DATAX1_20 | DATAX0_20 
+0xBC | data_register_31 | R | DATAX1_21 | DATAX0_21 | DATAZ1_20 | DATAZ0_20 
+0xC0 | data_register_32 | R | DATAZ1_21 | DATAZ0_21 | DATAY1_21 | DATAY0_21 
+0xC4 | data_register_33 | R | DATAY1_22 | DATAY0_22 | DATAX1_22 | DATAX0_22 
+0xC8 | data_register_34 | R | DATAX1_23 | DATAX0_23 | DATAZ1_22 | DATAZ0_22 
+0xCC | data_register_35 | R | DATAZ1_23 | DATAZ0_23 | DATAY1_23 | DATAY0_23 
+0xD0 | data_register_36 | R | DATAY1_24 | DATAY0_24 | DATAX1_24 | DATAX0_24 
+0xD4 | data_register_37 | R | DATAX1_25 | DATAX0_25 | DATAZ1_24 | DATAZ0_24 
+0xD8 | data_register_38 | R | DATAZ1_25 | DATAZ0_25 | DATAY1_25 | DATAY0_25 
+0xDC | data_register_39 | R | DATAY1_26 | DATAY0_26 | DATAX1_26 | DATAX0_26 
+0xE0 | data_register_40 | R | DATAX1_27 | DATAX0_27 | DATAZ1_26 | DATAZ0_26 
+0xE4 | data_register_41 | R | DATAZ1_27 | DATAZ0_27 | DATAY1_27 | DATAY0_27 
+0xE8 | data_register_42 | R | DATAY1_28 | DATAY0_28 | DATAX1_28 | DATAX0_28 
+0xEC | data_register_43 | R | DATAX1_29 | DATAX0_29 | DATAZ1_28 | DATAZ0_28 
+0xF0 | data_register_44 | R | DATAZ1_29 | DATAZ0_29 | DATAY1_29 | DATAY0_29 
+0xF4 | data_register_45 | R | DATAY1_30 | DATAY0_30 | DATAX1_30 | DATAX0_30 
+0xF8 | data_register_46 | R | DATAX1_29 | DATAX0_29 | DATAZ1_30 | DATAZ0_30 
+0xFC | data_register_47 | R | DATAZ1_31 | DATAZ0_31 | DATAY1_31 | DATAY0_31 
 
 ***
 
