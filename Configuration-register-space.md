@@ -2,3 +2,80 @@ This page is description of configuration register space
 
 Configuration needed for control component. It consists of 64 registers, where 16 registers used for control component, and 48 registers realize buffer for holding data from device, which readed from FIFO queue when FIFO interrupt from component ADXL345 asserted.
 
+All registers have width of 32 bit. Access to register realized over AXI-Lite protocol
+
+registers with offsets 0x00-0x3F intended for control device
+registers with offsets 0x40-0xFF intended for store data from device, which readed from ADXL345 in WATERMARK/OVERRUN interrupt processing.
+
+
+OFFSET | REGISTER NAME | ACCESS | DESCRIPTION 
+-------|---------------|--------|------------
+0x00 | CTL_REG | R/W | Component control register for enable/disable many functions
+0x04 | REQUEST_INTERVAL_REG | R/W | Request interval of data from device value in clock period value
+0x08 | DATA_WIDTH _REG| R | Number of bytes in data bus
+0x0C | READ_VALID COUNT_REG | R | Number of readed words from device per second
+0x10 | WRITE_VALID_COUNT_REG | R | Number of writed words to device ADXL345 per second
+0x14 | WRITE_TRANSACTIONS_REG | R | Number of packets sended to device 
+0x18 | READ_TRANSACTIONS_REG | R | Number of packets received from device 
+0x1C | CLK_PERIOD_REG | R | Clock period value for internal calculations 
+0x20 | FIFO_STATUS_REG | R | Status of fifo mode register 
+0x24 | OPT_REQUEST_INTERVAL_REG | R | Optimal interval for requests data from device according selected bandwidth speed 
+0x28 | CALIBRATION_COUNT_LIMIT_REG | R/W | Number for limit calibration requests data from device 
+0x2C | CALIBRATION_TIME_REG | R | Number of clock periods spend for calibration
+0x30 | RESERVED | N/A | Reserved register
+0x34 | RESERVED | N/A | Reserved register
+0x38 | RESERVED | N/A | Reserved register
+0x3C | RESERVED | N/A | Reserved register
+
+
+
+OFFSET | REGISTER NAME | ACCESS | DESCRIPTION 
+-------|---------------|--------|------------
+0x40 | data_register_0 | R | data store register[0]
+0x44 | data_register_1 | R | data store register[1]
+0x48 | data_register_2 | R | data store register[2]
+0x4C | data_register_3 | R | data store register[3]
+0x50 | data_register_4 | R | data store register[4]
+0x54 | data_register_5 | R | data store register[5]
+0x58 | data_register_6 | R | data store register[6]
+0x5C | data_register_7 | R | data store register[7]
+0x60 | data_register_8 | R | data store register[8]
+0x64 | data_register_9 | R | data store register[9]
+0x68 | data_register_10 | R | data store register[10]
+0x6C | data_register_11 | R | data store register[11]
+0x70 | data_register_12 | R | data store register[12]
+0x74 | data_register_13 | R | data store register[13]
+0x78 | data_register_14 | R | data store register[14]
+0x7C | data_register_15 | R | data store register[15]
+0x80 | data_register_16 | R | data store register[16]
+0x84 | data_register_17 | R | data store register[17]
+0x88 | data_register_18 | R | data store register[18]
+0x8C | data_register_19 | R | data store register[19]
+0x90 | data_register_20 | R | data store register[20]
+0x94 | data_register_21 | R | data store register[21]
+0x98 | data_register_22 | R | data store register[22]
+0x9C | data_register_23 | R | data store register[23]
+0xA0 | data_register_24 | R | data store register[24]
+0xA4 | data_register_25 | R | data store register[25]
+0xA8 | data_register_26 | R | data store register[26]
+0xAC | data_register_27 | R | data store register[27]
+0xB0 | data_register_28 | R | data store register[28]
+0xB4 | data_register_29 | R | data store register[29]
+0xB8 | data_register_30 | R | data store register[30]
+0xBC | data_register_31 | R | data store register[31]
+0xC0 | data_register_32 | R | data store register[32]
+0xC4 | data_register_33 | R | data store register[33]
+0xC8 | data_register_34 | R | data store register[34]
+0xCC | data_register_35 | R | data store register[35]
+0xD0 | data_register_36 | R | data store register[36]
+0xD4 | data_register_37 | R | data store register[37]
+0xD8 | data_register_38 | R | data store register[38]
+0xDC | data_register_39 | R | data store register[39]
+0xE0 | data_register_40 | R | data store register[40]
+0xE4 | data_register_41 | R | data store register[41]
+0xE8 | data_register_42 | R | data store register[42]
+0xEC | data_register_43 | R | data store register[43]
+0xF0 | data_register_44 | R | data store register[44]
+0xF4 | data_register_45 | R | data store register[45]
+0xF8 | data_register_46 | R | data store register[46]
+0xFC | data_register_47 | R | data store register[47]
