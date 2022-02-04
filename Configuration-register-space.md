@@ -216,3 +216,6 @@ For convert clock periods to seconds use next equation
 
 CALIB_TIME_IN_SECONDS = CALIBRATION_TIME/CLK_PERIOD;
 
+## data_register_0-data_register_15 (offset 0x40-0xFF)  
+
+Register store value of DATAX0/DATAX1/DATAY0/DATAY1/DATAZ0/DATAZ1 from ADXL345, readed if OVERRUN interrupt or WATERMARK interrupt asserted and processed in this component. API allow read and decode this data to RAW or Gravity values
