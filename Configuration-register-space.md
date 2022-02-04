@@ -15,14 +15,14 @@ OFFSET | REGISTER NAME | ACCESS | DESCRIPTION
 0x04 | [REQUEST_INTERVAL_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#2-request_interval_reg-offset-0x04) | R/W | Request interval of data from device value in clock period value
 0x08 | [DATA_WIDTH_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#3-data_width_reg-offset-0x08) | R | Number of bytes in data bus
 0x0C | [READ_VALID_COUNT_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#4-read_valid_count_reg-offset-0x0C) | R | Number of readed words from device per second
-0x10 | WRITE_VALID_COUNT_REG | R | Number of writed words to device ADXL345 per second
-0x14 | WRITE_TRANSACTIONS_REG | R | Number of packets sended to device 
-0x18 | READ_TRANSACTIONS_REG | R | Number of packets received from device 
-0x1C | CLK_PERIOD_REG | R | Clock period value for internal calculations 
-0x20 | FIFO_STATUS_REG | R | Status of fifo mode register 
-0x24 | OPT_REQUEST_INTERVAL_REG | R | Optimal interval for requests data from device according selected bandwidth speed 
-0x28 | CALIBRATION_COUNT_LIMIT_REG | R/W | Number for limit calibration requests data from device 
-0x2C | CALIBRATION_TIME_REG | R | Number of clock periods spend for calibration
+0x10 | [WRITE_VALID_COUNT_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#5-write_valid_count_reg-offset-0x10) | R | Number of writed words to device ADXL345 per second
+0x14 | [WRITE_TRANSACTIONS_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#6-write_transactions_reg-offset-0x14) | R | Number of packets sended to device 
+0x18 | [READ_TRANSACTIONS_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#7-read_transactions_reg-offset-0x18) | R | Number of packets received from device 
+0x1C | [CLK_PERIOD_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#8-clk_period_reg-offset-0x1c) | R | Clock period value for internal calculations 
+0x20 | [FIFO_STATUS_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#9-fifo_status_reg-offset-0x20) | R | Status of fifo mode register 
+0x24 | [OPT_REQUEST_INTERVAL_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#10-opt_request_interval-offset-0x24) | R | Optimal interval for requests data from device according selected bandwidth speed 
+0x28 | [CALIBRATION_COUNT_LIMIT_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#11-calibration_count_limit_reg-offset-0x28) | R/W | Number for limit calibration requests data from device 
+0x2C | [CALIBRATION_TIME_REG](https://github.com/MasterPlayer/adxl345-sv/wiki/Configuration-register-space#12-calibration_time-offset-0x2c) | R | Number of clock periods spend for calibration
 0x30 | RESERVED | N/A | Reserved register
 0x34 | RESERVED | N/A | Reserved register
 0x38 | RESERVED | N/A | Reserved register
