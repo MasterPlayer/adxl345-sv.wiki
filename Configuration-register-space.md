@@ -82,7 +82,7 @@ OFFSET | REGISTER NAME | ACCESS | DESCRIPTION
 0xFC | data_register_47 | R | data store register[47]
 
 
-## CTL_REG
+## CTL_REG (offset 0x00)
 
 Control register enable/disable requests, interrupts, change I2C address of device, reset device, perform calibration, acknowledge for interrupts
 Offset address is 0x00.
@@ -104,5 +104,16 @@ LINK_ON | [15] | 0x00008000 | RO | Link with device. Asserts if DEVICE_ID readed
 VERSION_MINOR | [23:16] | 0x00FF0000 | RO | Minor version of component. Writing this bit has no effect
 VERSION_MAJOR | [31:24] | 0xFF000000 | RO | Major version of component. Writing this bit has no effect
 
+## REQUEST_INTERVAL_REG (offset 0x04)
 
+This register limits internal clock period counter for perform requests to device ADXL345 with fixed intervals. User can set new request interval of data for any value. 
+
+## Equation
+
+Convertation to seconds must be follow for next equation : 
+
+_RequestIntervalSec = REQUEST_INTERVAL_REG/CLK_PERIOD_REG_
+
+
+## DATA_WIDTH_REG
 
