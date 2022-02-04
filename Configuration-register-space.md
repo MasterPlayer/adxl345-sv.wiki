@@ -29,6 +29,8 @@ OFFSET | REGISTER NAME | ACCESS | DESCRIPTION
 0x3C | RESERVED | N/A | Reserved register
 
 
+***
+
 
 OFFSET | REGISTER NAME | ACCESS | DESCRIPTION 
 -------|---------------|--------|------------
@@ -81,6 +83,7 @@ OFFSET | REGISTER NAME | ACCESS | DESCRIPTION
 0xF8 | data_register_46 | R | data store register[46]
 0xFC | data_register_47 | R | data store register[47]
 
+***
 
 ## 1. CTL_REG (offset 0x00)
 
@@ -104,9 +107,11 @@ LINK_ON | [15] | 0x00008000 | RO | Link with device. Asserts if DEVICE_ID readed
 VERSION_MINOR | [23:16] | 0x00FF0000 | RO | Minor version of component. Writing this bit has no effect
 VERSION_MAJOR | [31:24] | 0xFF000000 | RO | Major version of component. Writing this bit has no effect
 
+***
+
 ## 2. REQUEST_INTERVAL_REG (offset 0x04)
 
-This register limits internal clock period counter for perform requests to device ADXL345 with fixed intervals. User can set new request interval of data for any value. 
+This register limits internal clock period counter for perform requests to device ADXL345 with fixed intervals. User can set new request interval of data for any value. Width of this register is 32 bits.
 
 ### 2.1 Equation
 
@@ -114,7 +119,86 @@ Convertation to seconds must be follow for next equation :
 
 _RequestIntervalSec = REQUEST_INTERVAL_REG/CLK_PERIOD_REG_
 
+***
 
 ## 3. DATA_WIDTH_REG (offset 0x08)
 
-This register hold information about data width in bits. Needs for calculate data speed, data count and etc. For statistics.
+This register hold information about data width in bits. Needs for calculate data speed, data count and etc. For statistics. Width of this register is 32 bits
+
+***
+
+## 4. READ_VALID_COUNT_REG (offset 0x0C)
+
+This register hold value for last 1 second of work component, new data update for 1 second and show **how many words received from ADXL345 device**. Need for calculate speed in words per second. Width of this register is 32 bit.
+
+### 4.1 Equation 
+
+Speed in bits calculated as follow equation : 
+
+`DataSpeed = READ_VALID_COUNT_REG/CLOCK_PERIOD*DATA_WIDTH` bit/s
+
+
+***
+
+## 5. WRITE_VALID_COUNT_REG (offset 0x10)
+
+This register hold value for last 1 second of work component, new data update for 1 second and show **how many words sended from ADXL345**. Need for calculate speed in words/second. Width of this register is 32 bit.
+
+### 5.1 Equation 
+
+Speed in bits calculated as follow equation : 
+
+`DataSpeed = READ_VALID_COUNT_REG/CLOCK_PERIOD*DATA_WIDTH` bit/s
+
+
+***
+
+## 6. WRITE_TRANSACTIONS_REG (offset 0x14)
+
+This register hold and store number of packets which sended to ADXL345 device. Needs for collecting statistics. This value read only. Reset statistics counters perform over RESET_LOGIC bit. Writing from AXI interface new data has no effect.
+
+***
+
+## 7. READ_TRANSACTIONS_REG (offset 0x18)
+
+This register hold and store number of packets which received from ADXL345 device. Needs for collecting statistics. This value read only. Reset statistics counters perform over RESET_LOGIC bit. Writing from AXI interface new data has no effect.
+
+*** 
+
+## 8. CLK_PERIOD_REG (offset 0x1C) 
+
+This register store value of CLK period signal in Hertz and need for calculation internal counters, such as calibration time, speeds, optimal request interval value. Software can read this register for next calculation for statistics. This value read only. Writing from AXI interface new data has no effect.
+
+***
+
+## 9. FIFO_STATUS_REG (offset 0x20)
+
+This register hold status. 
+
+### 9.1. Fields
+
+Field name | Bits | Mask | Access | Description
+-----------|------|------|--------|------------
+ROM_ADDRESS | [7:0] | 0x000000FF | RO | current address of ROM memory
+OVERRUN | [8] | 0x00000100 | RO | current status of FIFO in ADXL345. 
+RESERVED | [31:9] | 0xFFFFFE00 | N/A | reserved fields
+
+***
+
+## 10. OPT_REQUEST_INTERVAL (offset 0x24)
+
+Calculated from component optimal request interval according BW_RATE value and CLK_PERIOD. 
+
+### Equation
+
+Optimal interval calculated as : 
+
+OPT_REQUEST_INTERVAL = CLK_PERIOD/BW_RATE
+
+Optimal request interval store value in clock periods. 
+
+where BW_RATE is ADXL345 register, CLK_PERIOD - configuration register (offset 0x1C)
+
+***
+
+## 11. Calibration count limit 
